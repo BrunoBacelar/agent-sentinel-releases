@@ -17,7 +17,7 @@ No trial, subscription, activation key or Mac limit. Financial support is option
 - **Follows your current Wi-Fi automatically**, rather than a fixed preferred network. Remembers the last observed non-hotspot network for returning from backup connectivity.
 - Can try a configured backup hotspot during protected work. Passwords stay in Keychain.
 - Optionally prevents idle screen locking and screensavers during active work; manual locking remains available.
-- Uses the Q1 Glass design and Eye icon, with Portuguese (Portugal), English and Spanish interfaces. Does not read conversation content.
+- Uses the native design and Eye icon, with Portuguese (Portugal), English and Spanish interfaces. Does not read conversation content.
 
 ## What's new since 1.0.3
 
