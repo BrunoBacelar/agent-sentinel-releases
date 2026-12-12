@@ -47,6 +47,6 @@ Compare the result with `SHA256SUMS-1.0.5.txt` attached to the release.
 
 ## About this repository
 
-This repository hosts public installers, release notes and documentation only. Application source code is private. Free distribution does not make the source code open source.
+This repository hosts public installers, release notes and documentation only. Application source code is available in [BrunoBacelar/agent-sentinel](https://github.com/BrunoBacelar/agent-sentinel). Source availability does not itself grant an open-source licence.
 
 Support: [bruno_bacelar@outlook.com](mailto:bruno_bacelar@outlook.com)
