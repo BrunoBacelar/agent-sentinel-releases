@@ -1,8 +1,8 @@
-# Agent Sentinel — 1.0.5
+# Agent Sentinel — 1.0.6
 
 A free macOS menu bar app that keeps your Mac awake while coding agents work, offers closed-lid protection and can use a backup hotspot when Wi-Fi fails.
 
-[Download 1.0.5](https://github.com/BrunoBacelar/agent-sentinel-releases/releases/download/v1.0.5/Agent-Sentinel-1.0.5-macos-arm64.zip) · [Latest release](https://github.com/BrunoBacelar/agent-sentinel-releases/releases/latest) · [Website](https://agent-sentinel-app.pages.dev/en/) · [Installation guide](https://agent-sentinel-app.pages.dev/en/installation/)
+[Download 1.0.6](https://github.com/BrunoBacelar/agent-sentinel-releases/releases/download/v1.0.6/Agent-Sentinel-1.0.6-macos-arm64.zip) · [Latest release](https://github.com/BrunoBacelar/agent-sentinel-releases/releases/latest) · [Website](https://agent-sentinel-app.pages.dev/en/) · [Installation guide](https://agent-sentinel-app.pages.dev/en/installation/)
 
 ## Free, with every feature included
 
@@ -17,19 +17,29 @@ No trial, subscription, activation key or Mac limit. Financial support is option
 - **Follows your current Wi-Fi automatically**, rather than a fixed preferred network. Remembers the last observed non-hotspot network for returning from backup connectivity.
 - Can try a configured backup hotspot during protected work. Passwords stay in Keychain.
 - Optionally prevents idle screen locking and screensavers during active work; manual locking remains available.
-- Uses the native design and Eye icon, with Portuguese (Portugal), English and Spanish interfaces. Does not read conversation content.
+- Uses the native design and Eye icon, with Portuguese (Portugal), English and Spanish interfaces. Uses only event metadata; conversation content is not stored or sent.
 
-## What's new since 1.0.3
+## What's new in 1.0.6
 
-Version **1.0.5** adds automatic current Wi-Fi tracking and includes the display-sleep fixes from 1.0.4: a button directly in the panel, no task requirement just to switch displays off, preserved protection modes and corrected stale warnings.
+- The icon and panel say whether you can close the lid, and warn when there is a risk.
+- Sturdier closed-lid service: checked at launch, replaced after updates and registered again if macOS does not start it.
+- Long tools, background tasks and subagents keep the Mac awake for up to 90 minutes without new events.
+- Fixed the Location request that never appeared, which kept the backup hotspot from working on new installations.
+- The app leaves alone a hotspot you chose yourself.
+
+- New: the app opens at login. You can turn this off in System Settings.
+
+**Updating:** quit the running version first, replace the app in Applications and open it with the lid open. Allow it in System Settings > General > Login Items & Extensions, allow notifications, and allow Location if you use the backup hotspot. Wait until the panel says the lid can be closed.
 
 ## Requirements and current limits
 
 - **macOS 14 or later, Apple Silicon.**
 - Locally signed, without Apple notarization. Follow the installation guide without disabling system protections. Local-signature updates may require permissions to be approved again.
 - macOS Location permission is used to identify Wi-Fi networks. The app does not store or transmit your position.
+- With the backup hotspot enabled, the app tests Internet access while protection is active at Apple and Cloudflare addresses.
 - Closed-lid protection requires its authorized system service. Keep the Mac ventilated. Operation with an external display and charger has been tested; general battery-only/no-display compatibility is not fully qualified.
-- A December 2 field log continued while the lid was closed. Agent completion events were followed by protection release. The app was no longer protecting work when connectivity failed, so that run did **not** validate an app-initiated hotspot handoff.
+- With 1.0.6, the service started and held protection during agent work on one Mac connected to a display and power. A closed lid on battery without a display, and an app-initiated switch to a phone hotspot, are **not yet proven** with this version.
+- A December 2 field log, with an earlier version, continued while the lid was closed. Agent completion events were followed by protection release. The app was no longer protecting work when connectivity failed, so that run did **not** validate an app-initiated hotspot handoff.
 - Hotspot association has been observed, but complete automatic Internet recovery remains under validation. The phone must expose its network and have working mobile data.
 - Cursor task integration and installation on other Macs still need field validation.
 
@@ -40,10 +50,10 @@ See the [terms](https://agent-sentinel-app.pages.dev/en/terms/) and [privacy pol
 Each release includes a SHA-256 checksum file. For this release:
 
 ```sh
-shasum -a 256 Agent-Sentinel-1.0.5-macos-arm64.zip
+shasum -a 256 Agent-Sentinel-1.0.6-macos-arm64.zip
 ```
 
-Compare the result with `SHA256SUMS-1.0.5.txt` attached to the release.
+Compare the result with `SHA256SUMS-1.0.6.txt` attached to the release.
 
 ## About this repository
 
