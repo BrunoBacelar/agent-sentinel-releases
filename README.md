@@ -1,8 +1,8 @@
-# Agent Sentinel — 1.0.6
+# Agent Sentinel — 1.0.7
 
 A free macOS menu bar app that keeps your Mac awake while coding agents work, offers closed-lid protection and can use a backup hotspot when Wi-Fi fails.
 
-[Download 1.0.6](https://github.com/BrunoBacelar/agent-sentinel-releases/releases/download/v1.0.6/Agent-Sentinel-1.0.6-macos-arm64.zip) · [Latest release](https://github.com/BrunoBacelar/agent-sentinel-releases/releases/latest) · [Website](https://agent-sentinel-app.pages.dev/en/) · [Installation guide](https://agent-sentinel-app.pages.dev/en/installation/)
+[Download 1.0.7](https://github.com/BrunoBacelar/agent-sentinel-releases/releases/download/v1.0.7/Agent-Sentinel-1.0.7-macos-arm64.zip) · [Latest release](https://github.com/BrunoBacelar/agent-sentinel-releases/releases/latest) · [Website](https://agent-sentinel-app.pages.dev/en/) · [Installation guide](https://agent-sentinel-app.pages.dev/en/installation/)
 
 ## Free, with every feature included
 
@@ -18,6 +18,11 @@ No trial, subscription, activation key or Mac limit. Financial support is option
 - Can try a configured backup hotspot during protected work. Passwords stay in Keychain.
 - Optionally prevents idle screen locking and screensavers during active work; manual locking remains available.
 - Uses the native design and Eye icon, with Portuguese (Portugal), English and Spanish interfaces. Uses only event metadata; conversation content is not stored or sent.
+
+## What's new in 1.0.7
+
+- Fixed: with the lid closed and an external display and charger connected, the Mac slept and locked when the last agent finished, or after eight hours even with agents still working.
+- With the lid closed and either the charger or the display missing, the service still asks macOS to sleep when protection ends.
 
 ## What's new in 1.0.6
 
@@ -38,7 +43,7 @@ No trial, subscription, activation key or Mac limit. Financial support is option
 - macOS Location permission is used to identify Wi-Fi networks. The app does not store or transmit your position.
 - With the backup hotspot enabled, the app tests Internet access while protection is active at Apple and Cloudflare addresses.
 - Closed-lid protection requires its authorized system service. Keep the Mac ventilated. Operation with an external display and charger has been tested; general battery-only/no-display compatibility is not fully qualified.
-- With 1.0.6, the service started and held protection during agent work on one Mac connected to a display and power. A closed lid on battery without a display, and an app-initiated switch to a phone hotspot, are **not yet proven** with this version.
+- With 1.0.7, the service started, held protection during agent work and recognised a closed Mac connected to displays and power as in use. The end of work in that condition, displays unplugged with only the charger connected, displays asleep, a closed lid on battery without a display, and an app-initiated switch to a phone hotspot, are **not yet proven** with this version.
 - A December 2 field log, with an earlier version, continued while the lid was closed. Agent completion events were followed by protection release. The app was no longer protecting work when connectivity failed, so that run did **not** validate an app-initiated hotspot handoff.
 - Hotspot association has been observed, but complete automatic Internet recovery remains under validation. The phone must expose its network and have working mobile data.
 - Cursor task integration and installation on other Macs still need field validation.
@@ -50,10 +55,10 @@ See the [terms](https://agent-sentinel-app.pages.dev/en/terms/) and [privacy pol
 Each release includes a SHA-256 checksum file. For this release:
 
 ```sh
-shasum -a 256 Agent-Sentinel-1.0.6-macos-arm64.zip
+shasum -a 256 Agent-Sentinel-1.0.7-macos-arm64.zip
 ```
 
-Compare the result with `SHA256SUMS-1.0.6.txt` attached to the release.
+Compare the result with `SHA256SUMS-1.0.7.txt` attached to the release.
 
 ## About this repository
 
